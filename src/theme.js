@@ -1,4 +1,5 @@
 'use strict';
+const LightDark = require('./look'); // light or dark for every app, set in pca
 // Colour schemes. A theme gives each *part* of the interface a style; the rest
 // of the code only ever asks for a part ("accent", "dim", "server"...), so a
 // new theme - or a single `color.accent` override - restyles everything.
@@ -53,8 +54,14 @@ const THEMES = {
   },
 };
 
+/** The theme in use: yours, unless pca says light or dark for every app (then Daylight or Arctic; Terminal and Mono stay). */
+function activeName() {
+  const n = THEMES[prefs.val('theme')] ? prefs.val('theme') : 'arctic';
+  if (n === 'terminal' || n === 'mono') return n;
+  return LightDark.pick(n, { light: 'daylight', dark: 'arctic', isLight: (x) => x === 'daylight' });
+}
 function active() {
-  return THEMES[prefs.val('theme')] || THEMES.arctic;
+  return THEMES[activeName()];
 }
 
 /** How to draw the penguin under the current theme: 'rgb', 'ansi' or 'mono'. */
@@ -89,6 +96,7 @@ function nameStyle(name) {
 }
 
 module.exports = {
+  activeName,
   THEMES, active, spriteMode, style, paint, nameStyle,
   accent: (s, extra) => paint('accent', s, extra),
   accent2: (s, extra) => paint('accent2', s, extra),

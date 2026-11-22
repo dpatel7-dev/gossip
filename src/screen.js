@@ -148,7 +148,7 @@ function run(app, { firstRun = false, notice = null, startup = null, input = pro
 
     function welcomeLines(w, h) {
       const lines = [];
-      const look = prefs.val('theme') + Th.spriteMode() + M.styleNow();
+      const look = Th.activeName() + Th.spriteMode() + M.styleNow();
       if (!still || still.look !== look) still = { look, lines: M.still(scene0, spriteOpts()) };
       const sprite = stage ? stage.frames[stage.i].lines : (prefs.val('mascot') !== 'off' ? still.lines : null);
       if (sprite && h >= M.HEIGHT + 2) {
@@ -454,7 +454,7 @@ function run(app, { firstRun = false, notice = null, startup = null, input = pro
         petRest();
       }
       const pose = pet.pose || scene0;
-      const look = pose + prefs.val('theme') + Th.spriteMode() + M.styleNow();
+      const look = pose + Th.activeName() + Th.spriteMode() + M.styleNow();
       if (!petStill || petStill.look !== look) petStill = { look, lines: M.still(pose, spriteOpts()) };
       return petStill.lines;
     }

@@ -131,9 +131,9 @@ class Web {
 
 /** The chosen colour theme as CSS variables (the terminal-only themes borrow arctic's). */
 function themeCss() {
-  let t = Th.THEMES[prefs.val('theme')] || Th.THEMES.arctic;
+  let t = Th.active();
   if (!t.accent || !/^#/.test(String(t.accent.fg))) t = Th.THEMES.arctic;
-  const light = prefs.val('theme') === 'daylight';
+  const light = Th.activeName() === 'daylight';
   const v = {
     bg: light ? '#f7f5f0' : '#0f131c', panel: light ? '#ffffff' : '#141a26', fg: light ? '#1c2230' : '#e8edf5',
     accent: t.accent.fg, accent2: t.accent2.fg, border: t.border.fg, dim: t.dim.fg,
