@@ -3,14 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <title>gossip - chat with your friends, right in the terminal</title>
 <meta name="description" content="gossip is a small, end-to-end encrypted chat app that runs in your terminal on Mac, Windows and Linux. One line to install.">
 <meta property="og:title" content="gossip - chat in your terminal">
 <meta property="og:description" content="End-to-end encrypted chat that runs in your terminal. One line to install.">
 <meta name="theme-color" content="#0b1533">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&display=swap" rel="stylesheet">
 <!-- Where the install commands point. A gossip website (hub/gossip_hub.py) fills this in with its own address. -->
 <script id="gossip-site" type="application/json">{"sh":"https://raw.githubusercontent.com/dpatel7-dev/gossip/main/install.sh","ps1":"https://raw.githubusercontent.com/dpatel7-dev/gossip/main/install.ps1","hub":"","name":"gossip"}</script>
 <style>
@@ -233,6 +231,38 @@
     html { scroll-behavior: auto; }
     .ribbon, .caret { animation: none; }
   }
+
+  /* ── on DiceOS's paper (the site's look since DiceOS 2.12.3) ──────────────
+     The polar morning becomes a sheet of drawing paper with a faint grid, and the aurora a wash of
+     gossip's own colours across it. The terminal in the hero stays a terminal: dark, as gossip is. */
+  :root {
+    --snow: #111113; --soft: #56565e; --faint: #8b8b93; --ink: #111113;
+    --glass: linear-gradient(140deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .5) 42%, rgba(255, 255, 255, .66));
+    --edge: rgba(17, 17, 19, .12); --line: rgba(17, 17, 19, .14);
+    --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --pixel: "Pixelify Sans", ui-rounded, system-ui, sans-serif;
+  }
+  body { background: #f1f0ec; background-image: linear-gradient(rgba(17, 17, 19, .045) 1px, transparent 1px), linear-gradient(90deg, rgba(17, 17, 19, .045) 1px, transparent 1px);
+    background-size: 48px 48px; background-position: 50% 0; }
+  h1, h2, h3, .brand { font-family: var(--pixel); font-weight: 700; letter-spacing: -.01em; }
+  .stars { display: none; }
+  .ribbon { mix-blend-mode: multiply; opacity: .28; }
+  .sun { opacity: .35; }
+  nav a:hover { background: rgba(17, 17, 19, .07); }
+  .glass { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 16px 34px -26px rgba(20, 20, 30, .4), 0 1px 2px rgba(20, 20, 30, .06); }
+  .os button[aria-selected="true"] { background: #111113; color: #f1f0ec; box-shadow: none; }
+  .os button:hover:not([aria-selected="true"]) { background: rgba(17, 17, 19, .07); }
+  .cmd { background: #17171c; }
+  .after code { color: #111113; background: rgba(17, 17, 19, .07); }
+  .steps li { border-top-color: rgba(17, 17, 19, .14); }
+  .swatches button { color: #111113; background: rgba(17, 17, 19, .05); border-color: rgba(17, 17, 19, .14); }
+  .swatches button:hover { background: rgba(17, 17, 19, .1); }
+  .swatches button[aria-pressed="true"] { background: rgba(17, 17, 19, .14); border-color: rgba(17, 17, 19, .4); }
+  .more, footer { border-top-color: rgba(17, 17, 19, .14); }
+  .pebble { filter: drop-shadow(0 10px 12px rgba(20, 20, 30, .22)); }
+  /* the terminal itself: still night inside */
+  .term { --snow: #f4f7fc; --soft: rgba(244, 247, 252, .74); --faint: rgba(244, 247, 252, .5); --edge: rgba(255, 255, 255, .2);
+    background: linear-gradient(160deg, #1a2358, #0b1533 70%); color: #f4f7fc; }
 </style>
 </head>
 <body>

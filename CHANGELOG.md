@@ -3,6 +3,9 @@
 See this any time with `gossip changelog`, or in the chat: Tab, then "What's new".
 
 
+## 0.11.1
+- **gossip's web page is on DiceOS's paper now,** like the rest of djp7: a sheet of drawing paper with a faint grid, gossip's aurora as a wash of its own colours, and the site's typefaces. The terminal in it is still night inside.
+
 ## 0.11.0
 - **Light or dark, set once for every app:** press **L** in pca (or `pca look light`, `pca look dark`, `pca look auto`). When it's light, gossip uses Daylight; when it's dark, Arctic (Terminal and Mono stay as they are).
 
