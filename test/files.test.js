@@ -130,7 +130,7 @@ test('files: names are made safe, and dragged-in paths are recognised', () => {
   assert.equal(F.asPath(file), file);
   if (process.platform !== 'win32') assert.equal(F.asPath(file.replace(/ /g, '\\ ') + ' '), file, 'Terminal-style escaped spaces');
   assert.equal(F.asPath(`'${file}'`), file, 'quoted');
-  assert.equal(F.asPath('file://' + encodeURI(file)), file);
+  assert.equal(F.asPath(require('url').pathToFileURL(file).href), file);
   assert.equal(F.asPath(dir), null, 'a folder is not a file');
   assert.equal(F.asPath('hello there'), null);
   assert.equal(F.asPath('/no/such/file.png'), null);
@@ -163,7 +163,8 @@ async function transfer(ann, ben) {
   const pic = path.join(tmp(), 'holiday photo.png');
   fs.writeFileSync(pic, makePng(64, 48));
   ann.target = '@ben';
-  await handleInput(ann.ctx, pic.replace(/ /g, '\\ '));
+  // (as a terminal types it: Mac and Linux escape the spaces, Windows puts it in quotes)
+  await handleInput(ann.ctx, process.platform === 'win32' ? `"${pic}"` : pic.replace(/ /g, '\\ '));
   await until(() => ben.notes.some((t) => /ann sent holiday photo\.png/.test(t)), 'the photo');
   const got = ben.shown.find((i) => i.t === 'msg' && i.msg.file && i.msg.file.name === 'holiday photo.png');
   assert.ok(got.msg.file.preview, 'a thumbnail came with it');

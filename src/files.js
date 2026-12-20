@@ -45,7 +45,7 @@ function asPath(text) {
   if (/^(['"]).*\1$/.test(s)) s = s.slice(1, -1);
   else if (process.platform !== 'win32') s = s.replace(/\\(.)/g, '$1');
   if (s.startsWith('file://')) {
-    try { s = decodeURIComponent(new URL(s).pathname); } catch { return null; }
+    try { s = require('url').fileURLToPath(s); } catch { return null; } // (file:///C:/Users/... on Windows)
   }
   if (s === '~' || s.startsWith('~/')) s = path.join(os.homedir(), s.slice(1));
   if (!path.isAbsolute(s)) return null;

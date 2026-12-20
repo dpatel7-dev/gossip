@@ -3,6 +3,9 @@
 See this any time with `gossip changelog`, or in the chat: Tab, then "What's new".
 
 
+## 0.11.2
+- **Windows:** a file dragged in as a `file:///C:/…` link is recognised and sent, like any other path.
+
 ## 0.11.1
 - **gossip's web page is on DiceOS's paper now,** like the rest of djp7: a sheet of drawing paper with a faint grid, gossip's aurora as a wash of its own colours, and the site's typefaces. The terminal in it is still night inside.
 

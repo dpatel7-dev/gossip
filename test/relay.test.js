@@ -13,8 +13,21 @@ const P = require('../src/proto');
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// Whatever a test started, it stops, even if the test failed half-way (a relay or a link left running
+// keeps this file's process alive, and the whole run waits for it forever).
+const running = { relays: new Set(), links: new Set() };
+test.afterEach(async () => {
+  for (const l of running.links) { try { l.stop(); } catch { /* gone */ } }
+  running.links.clear();
+  for (const r of [...running.relays]) { try { await r.stop(); } catch { /* its folder is gone */ } }
+  running.relays.clear();
+});
+
 async function startRelay(opts = {}) {
   const relay = new Relay({ port: 0, host: '127.0.0.1', quiet: true, ...opts });
+  running.relays.add(relay);
+  const stop = relay.stop.bind(relay);
+  relay.stop = () => { running.relays.delete(relay); return stop(); }; // (stopped once is enough)
   await relay.start();
   relay.url = `ws://127.0.0.1:${relay.port}`;
   return relay;
@@ -22,6 +35,7 @@ async function startRelay(opts = {}) {
 
 function client(relay, name, identity = e2e.createIdentity(), mode = 'live') {
   const link = new Link({ url: relay.url, identity, name, mode });
+  running.links.add(link);
   const c = { name, identity, link, pushes: [], bundle: { name, ...e2e.bundleOf(identity) } };
   link.on('push', (m) => c.pushes.push(m));
   c.ready = new Promise((resolve, reject) => {
@@ -57,7 +71,11 @@ test('websocket: large and tiny messages survive the trip', async () => {
   // oversize frames are refused
   const closed = new Promise((r) => conn.once('close', (code) => r(code)));
   conn.send('x'.repeat(P.LIMITS.frame + 10));
-  assert.equal(await closed, 1009);
+  const code = await closed;
+  // (on Windows the relay's goodbye can be lost: it hangs up while the big frame is still arriving, and
+  // Windows then drops what was on its way back. Either way, the frame was refused)
+  if (process.platform === 'win32') assert.ok([1009, 1006].includes(code), `closed with ${code}`);
+  else assert.equal(code, 1009);
   await relay.stop();
 });
 
