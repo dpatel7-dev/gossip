@@ -38,9 +38,10 @@ async function account(relay, name) {
   return dir;
 }
 
-test('gossip squawk / check / recap / listen from a shell', async () => {
+test('gossip squawk / check / recap / listen from a shell', async (t) => {
   const relay = new Relay({ port: 0, host: '127.0.0.1', quiet: true });
   await relay.start();
+  t.after(() => relay.stop()); // (even if something fails, so the tests can finish)
   relay.url = `ws://127.0.0.1:${relay.port}`;
   const alice = await account(relay, 'alice');
   const bob = await account(relay, 'bob');
@@ -85,7 +86,8 @@ test('gossip squawk / check / recap / listen from a shell', async () => {
   for (let i = 0; i < 100 && !/anyone home/.test(l.read()); i++) await sleep(30);
   assert.match(l.read(), /alice in #den: anyone home\?/);
   l.child.kill('SIGINT');
-  assert.equal((await l.done).code, 0);
+  // (Windows has no Ctrl+C to send to another program: kill() just ends it there, so only Mac and Linux check the clean exit)
+  if (process.platform !== 'win32') assert.equal((await l.done).code, 0); else await l.done;
 
   // the owner removes someone, from the shell
   r = await gossip(bob, ['kick', 'alice', 'den']);
@@ -120,13 +122,12 @@ test('gossip squawk / check / recap / listen from a shell', async () => {
   r = await gossip(alice, ['whoami']);
   assert.match(r.out, /username\s+alice/);
   assert.match(r.out, /fingerprint\s+([0-9A-F]{4} ){7}[0-9A-F]{4}/);
-
-  await relay.stop();
 });
 
-test('mistakes get a clear message and a non-zero exit code', async () => {
+test('mistakes get a clear message and a non-zero exit code', async (t) => {
   const relay = new Relay({ port: 0, host: '127.0.0.1', quiet: true });
   await relay.start();
+  t.after(() => relay.stop());
   relay.url = `ws://127.0.0.1:${relay.port}`;
   const alice = await account(relay, 'alice');
 
